@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豆瓣电影Top250数据分析系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>豆瓣电影Top250数据分析系统</h1>
+            <p class="subtitle">实时监控豆瓣电影Top250榜单动态</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="card">
+                <h2>数据分析大屏</h2>
+                <p>点击下方按钮查看豆瓣电影Top250数据分析大屏，展示电影的评分分布、年代分布、国家/地区分布等多种分析图表。</p>
+                <a href="dashboard.html" class="btn btn-primary">进入数据大屏</a>
+            </div>
+            
+            <div class="card">
+                <h2>数据爬取系统</h2>
+                <p>自动爬取豆瓣Top250电影数据，并进行数据清洗和分析。支持定时自动爬取和手动触发爬取。</p>
+                <a href="#" class="btn btn-secondary" id="start-crawler">启动定时爬取</a>
+                <a href="#" class="btn btn-secondary" id="run-crawler-now">立即爬取一次</a>
+            </div>
+            
+            <div class="card">
+                <h2>项目信息</h2>
+                <p>本项目是一个豆瓣电影Top250数据分析系统，实现了自动爬取、数据清洗和数据可视化功能。</p>
+                <ul class="feature-list">
+                    <li>数据爬取：自动获取豆瓣Top250电影数据</li>
+                    <li>数据清洗：处理和标准化电影信息</li>
+                    <li>数据可视化：多种图表展示分析结果</li>
+                    <li>定时任务：支持定时自动爬取数据</li>
+                    <li>实时监控：展示最新数据更新状态</li>
+                </ul>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2026 豆瓣电影Top250数据分析系统</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 启动定时爬取按钮事件处理
+        // 点击时向scheduler.php发送请求，启动后台定时任务
+        document.getElementById('start-crawler').addEventListener('click', function(e) {
+            e.preventDefault();
+            fetch('api/scheduler.php?action=start')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('定时爬取已启动，系统将在每天凌晨2点和每周日上午10点自动爬取数据。');
+                    } else {
+                        alert('启动定时爬取失败：' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('启动定时爬取失败，请检查网络连接或联系管理员。');
+                });
+        });
+        
+        // 立即爬取按钮事件处理
+        // 点击时显示确认对话框，确认后向scheduler.php发送请求执行爬虫任务
+        document.getElementById('run-crawler-now').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('确认立即开始爬取数据？这可能需要一些时间。')) {
+                fetch('api/scheduler.php?action=run')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('数据爬取已开始，请稍候查看数据大屏。');
+                        } else {
+                            alert('立即爬取失败：' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('立即爬取失败，请检查网络连接或联系管理员。');
+                    });
+            }
+        });
+    </script>
+</body>
+</html>

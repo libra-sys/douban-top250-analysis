@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  豆瓣电影Top250数据分析大屏
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豆瓣电影Top250数据分析大屏</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- 引入必要的JavaScript库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.7/dayjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+    <script src="dashboard.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 顶部标题栏 -->
+        <header class="header">
+            <div class="header-title">
+                <h1>豆瓣电影Top250数据分析大屏</h1>
+                <div class="header-subtitle">实时监控豆瓣电影Top250榜单动态</div>
+            </div>
+            <div class="header-time" id="current-time"></div>
+        </header>
+        
+        <!-- 数据总览区 -->
+        <section class="overview-section">
+            <div class="overview-cards">
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fa fa-film"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">电影总数</div>
+                        <div class="card-value" id="total-movies">-</div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">平均评分</div>
+                        <div class="card-value" id="avg-rating">-</div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">最新更新</div>
+                        <div class="card-value" id="last-update">-</div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">
+                        <i class="fa fa-globe"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">主要地区</div>
+                        <div class="card-value" id="main-region">-</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 图表区域 -->
+        <section class="charts-section">
+            <div class="charts-container">
+                <!-- 左侧区域 -->
+                <div class="left-panel">
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>评分分布</h3>
+                            <div class="chart-subtitle">豆瓣电影Top250评分分布情况</div>
+                        </div>
+                        <div id="rating-distribution-chart" class="chart"></div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>年代分布</h3>
+                            <div class="chart-subtitle">按年代统计的电影数量分布</div>
+                        </div>
+                        <div id="decade-distribution-chart" class="chart"></div>
+                    </div>
+                </div>
+                
+                <!-- 中间区域 -->
+                <div class="center-panel">
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>评分与年份关系</h3>
+                            <div class="chart-subtitle">电影评分随时间变化趋势</div>
+                        </div>
+                        <div id="rating-trend-chart" class="chart"></div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>电影类型云图</h3>
+                            <div class="chart-subtitle">电影类型分布统计</div>
+                        </div>
+                        <div id="genre-cloud-chart" class="chart"></div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>静态词云图</h3>
+                            <div class="chart-subtitle">电影类型词云图（静态）</div>
+                        </div>
+                        <div class="static-wordcloud">
+                            <img src="../../douban_genre_wordcloud.png" alt="电影类型词云图" class="wordcloud-image">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧区域 -->
+                <div class="right-panel">
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>国家/地区分布</h3>
+                            <div class="chart-subtitle">电影主要产出国家/地区统计</div>
+                        </div>
+                        <div id="country-distribution-chart" class="chart"></div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">
+                            <h3>评分区间分布</h3>
+                            <div class="chart-subtitle">不同评分区间的电影数量</div>
+                        </div>
+                        <div id="rating-interval-chart" class="chart"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 底部信息栏 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <span>© 2026 豆瓣电影Top250数据分析系统</span>
+                    <span>最近更新: <span id="footer-update-time">-</span></span>
+                </div>
+                <div class="footer-status" id="data-status">
+                    <span class="status-indicator"></span>
+                    <span>数据状态: 加载中...</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
